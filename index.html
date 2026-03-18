@@ -19,7 +19,21 @@
     <div class="header-content">
       <div class="logo">
         <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-truck"><path d="M14 18V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2v11h11l4-4h1V8h-4"/><path d="M15 18H9"/><circle cx="18.5" cy="18.5" r="2.5"/><circle cx="6.5" cy="18.5" r="2.5"/></svg>
-        <h1>Fleet Watch</h1>
+        <h1 class="desktop-only">Fleet Watch</h1>
+      </div>
+      
+      <!-- Moved Search Box to Header -->
+      <div class="header-search-container">
+        <div class="search-box">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input type="text" id="vehicle-search" placeholder="Search vehicles to monitor..." autocomplete="off">
+        </div>
+        <!-- Auto-complete Dropdown (Hidden initially) -->
+        <div class="search-dropdown" id="search-dropdown" style="display: none;">
+          <div class="vehicle-list" id="vehicle-list">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
       </div>
     </div>
   </header>
@@ -27,21 +41,7 @@
   <!-- Main Content -->
   <main class="container">
     
-    <!-- Left panel / Top section: Vehicle Selector -->
-    <section class="panel vehicle-selector-panel">
-      <header class="panel-header">
-        <h2>Fleet Roster</h2>
-        <div class="search-box">
-          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
-          <input type="text" id="vehicle-search" placeholder="Search vehicles by name, vin, or type...">
-        </div>
-      </header>
-      <div class="vehicle-list" id="vehicle-list">
-        <!-- Rendered via JS -->
-      </div>
-    </section>
-
-    <!-- Right panel / Bottom section: Watch Dashboard -->
+    <!-- Watch Dashboard (Now takes full width) -->
     <section class="panel dashboard-panel">
       <header class="panel-header">
         <h2>My Watch Dashboard</h2>

@@ -12,18 +12,35 @@ function initApp() {
   renderVehicleList();
   renderDashboard();
 
-  // 1. Search filter event
+  // 1. Search filter event (Auto-complete dropdown)
   const searchInput = document.getElementById('vehicle-search');
   searchInput.addEventListener('input', (e) => {
     renderVehicleList(e.target.value);
   });
 
-  // 2. Click events on the Vehicle List (Add button)
+  searchInput.addEventListener('focus', (e) => {
+    if (e.target.value) {
+      renderVehicleList(e.target.value);
+    }
+  });
+
+  // Hide dropdown when clicking completely outside search area
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.header-search-container')) {
+      document.getElementById('search-dropdown').style.display = 'none';
+    }
+  });
+
+  // 2. Click events on the Vehicle List Dropdown (clicking entire row)
   document.getElementById('vehicle-list').addEventListener('click', (e) => {
-    const btn = e.target.closest('.add-btn');
-    if (!btn) return;
+    const item = e.target.closest('.list-item');
+    if (!item || item.classList.contains('watched')) return;
     
-    const vehicleId = btn.dataset.id;
+    // Hide dropdown and clear search
+    document.getElementById('search-dropdown').style.display = 'none';
+    searchInput.value = '';
+    
+    const vehicleId = item.dataset.id;
     openModalForAdd(vehicleId);
   });
 
@@ -40,7 +57,6 @@ function initApp() {
       if (confirm('Are you sure you want to remove this vehicle from your dashboard?')) {
         removeFromWatch(removeBtn.dataset.entryId);
         renderDashboard();
-        renderVehicleList(document.getElementById('vehicle-search').value);
         showToast('Vehicle removed from dashboard', 'success');
       }
     }
@@ -78,7 +94,6 @@ function initApp() {
       
       closeModal();
       renderDashboard();
-      renderVehicleList(document.getElementById('vehicle-search').value); // Refresh list to grey out added items
 
     } catch (err) {
       showToast(err.message, 'error');

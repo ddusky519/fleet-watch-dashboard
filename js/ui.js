@@ -18,7 +18,9 @@ const elements = {
   modalCloseBtn: document.getElementById('modal-close'),
   modalCancelBtn: document.getElementById('modal-cancel'),
   
-  toastContainer: document.getElementById('toast-container')
+  toastContainer: document.getElementById('toast-container'),
+  searchDropdown: document.getElementById('search-dropdown'),
+  searchInput: document.getElementById('vehicle-search')
 };
 
 // --- Renders ---
@@ -26,9 +28,16 @@ const elements = {
 export function renderVehicleList(query = '') {
   const vehicles = searchVehicles(query);
   elements.vehicleList.innerHTML = '';
+  
+  if (!query) {
+    elements.searchDropdown.style.display = 'none';
+    return;
+  }
+  
+  elements.searchDropdown.style.display = 'block';
 
   if (vehicles.length === 0) {
-    elements.vehicleList.innerHTML = `<div style="padding: 1rem; color: var(--text-muted); text-align: center;">No vehicles found.</div>`;
+    elements.vehicleList.innerHTML = `<div style="padding: 1rem; color: var(--text-muted); text-align: center;">No vehicles found for "${query}".</div>`;
     return;
   }
 
@@ -36,15 +45,15 @@ export function renderVehicleList(query = '') {
     const watched = isWatched(v.id);
     const div = document.createElement('div');
     div.className = `list-item ${watched ? 'watched' : ''}`;
+    div.dataset.id = v.id; // Store ID on the row for click events
     div.innerHTML = `
       <div class="item-info">
         <h4>${v.name}</h4>
         <p>${v.year} ${v.make} ${v.model} • ${v.vin}</p>
-        <div class="badge">${v.status}</div>
       </div>
-      <button class="btn btn-secondary btn-small add-btn" data-id="${v.id}" ${watched ? 'disabled' : ''}>
-        ${watched ? 'Added' : 'Watch'}
-      </button>
+      <div class="badge" style="font-size: 0.7rem; background: rgba(255,255,255,0.1); padding: 2px 6px; border-radius: 4px;">
+        ${watched ? 'Added' : v.status}
+      </div>
     `;
     elements.vehicleList.appendChild(div);
   });
@@ -88,8 +97,12 @@ export function renderDashboard() {
           <p>${v.year} ${v.make} ${v.model} • ${v.vin}</p>
         </div>
         <div class="card-actions">
-          <button class="btn-icon edit-btn" title="Edit Entry" data-entry-id="${entry.entryId}">✎</button>
-          <button class="btn-icon danger remove-btn" title="Remove" data-entry-id="${entry.entryId}">&times;</button>
+          <button class="btn-icon edit-btn" title="Edit Entry" data-entry-id="${entry.entryId}">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-pencil"><path d="M21.174 6.812a1 1 0 0 0-3.986-3.987L3.842 16.174a2 2 0 0 0-.5.83l-1.321 4.352a.5.5 0 0 0 .623.622l4.353-1.32a2 2 0 0 0 .83-.497z"/><path d="m15 5 4 4"/></svg>
+          </button>
+          <button class="btn-icon danger remove-btn" title="Remove" data-entry-id="${entry.entryId}">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-trash-2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/><line x1="10" x2="10" y1="11" y2="17"/><line x1="14" x2="14" y1="11" y2="17"/></svg>
+          </button>
         </div>
       </div>
       <div class="card-body">
