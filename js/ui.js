@@ -94,7 +94,7 @@ export function renderDashboard() {
       <div class="card-header">
         <div class="card-title">
           <h3>${v.name}</h3>
-          <p>${v.year} ${v.make} ${v.model} • ${v.vin}</p>
+          <p>${v.year} ${v.make} ${v.model} • Reference #: ${escapeHTML(entry.issueNumber)}</p>
         </div>
         <div class="card-actions">
           <button class="btn btn-secondary btn-small edit-btn" title="Edit Entry" data-entry-id="${entry.entryId}">Edit</button>
@@ -102,10 +102,7 @@ export function renderDashboard() {
         </div>
       </div>
       <div class="card-body">
-        <div class="issue-badge">
-          🚨 ${escapeHTML(entry.issueNumber)}
-        </div>
-        ${entry.comments ? `<div class="comments-box">${escapeHTML(entry.comments)}</div>` : '<div class="comments-box" style="color: rgba(255,255,255,0.2); font-style: italic;">No comments provided.</div>'}
+        ${entry.comments ? `<p class="card-comment">${escapeHTML(entry.comments)}</p>` : '<p class="card-comment empty-comment">No comments provided.</p>'}
       </div>
       <div class="card-footer">
         Added ${dateAdded} ${isUpdated}
